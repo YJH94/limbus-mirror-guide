@@ -22,7 +22,7 @@ function packFloors(p){return p.floors.map(fTag).join('；')||'未录入'}
 function packCard(p,hit){const ex=p.exclusive.map(id=>G[id]).filter(Boolean);const H=hit&&new Set(hit.map(g=>g.id));const rw=REWARD[p.id];
  return `<div class="pc" onclick="showPack(${p.id})"><div class="ban" style="${p.img?`background-image:url('${p.img}')`:''}">${p.img?'':'<div class=ph>无卡包图</div>'}</div>
  <div class="nm">${esc(p.name)}${newB(p)}</div><div style="padding:0 6px 4px">${p.difficulty==='DIFFICULT'?'<span class="tag h">困难</span>':''}${p.type!=='普通'?`<span class="tag r">${esc(p.type)}</span>`:''}</div>
- <div class="ex">${ex.map(g=>`<span class="exg ${H?(H.has(g.id)?'hit':'dim'):''}" data-gid="${g.id}" title="⭐${esc(g.name)} · ${esc(g.keyword||'')}"><img alt="⭐${esc(g.name)}" src="${g.img}" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>`).join('')}</div>${rw?`<div class="rw ${H?(H.has(rw.id)?'hit':'dim'):''}" data-gid="${rw.id}" onclick="event.stopPropagation();showGift('${rw.id}')"><span class="trophy" title="沿用上赛季数据，新赛季待确认">🏆 通关固定奖励 <i>沿用上赛季·待确认</i></span><span class="exg"><img src="${rw.img}" alt="${esc(rw.name)}" onerror="this.parentNode.remove()">${kwIcon(rw.keyword,'sm')}</span><span class="rn">${esc(rw.name)}</span></div>`:''}${H?`<div class="hitl">✔ ${hit.map(g=>`<span class="exg"><img src="${g.img}" alt="" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>${esc(g.name)}`).join('、')}</div>`:''}</div>`}
+ <div class="ex">${ex.map(g=>`<span class="exg ${H?(H.has(g.id)?'hit':'dim'):''}" data-gid="${g.id}" title="⭐${esc(g.name)} · ${esc(g.keyword||'')}"><img alt="⭐${esc(g.name)}" src="${g.img}" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>`).join('')}</div>${rw?`<div class="rw ${H?(H.has(rw.id)?'hit':'dim'):''}" data-gid="${rw.id}" onclick="event.stopPropagation();showGift('${rw.id}')"><span class="trophy" title="11-15F 极限模式关底头目固定奖励">🏆 通关固定奖励</span><span class="exg"><img src="${rw.img}" alt="${esc(rw.name)}" onerror="this.parentNode.remove()">${kwIcon(rw.keyword,'sm')}</span><span class="rn">${esc(rw.name)}</span></div>`:''}${H?`<div class="hitl">✔ ${hit.map(g=>`<span class="exg"><img src="${g.img}" alt="" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>${esc(g.name)}`).join('、')}</div>`:''}</div>`}
 // floor view
 // legacy mode values 2 (平行叠加) / 3 (极限) map to 困难, remembering which section to scroll to
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -53,14 +53,14 @@ function renderFloor(){const fl=mode===0?[1,2,3,4,5].map(F=>({F,mi:0,lab:F+'F'})
 function seasonBox(){const S=D.seasonInfo;if(!S)return;const np=S.newPacks.map(i=>P[i]).filter(Boolean),ng=S.newGifts.map(i=>G[i]).filter(Boolean),cg=S.changedGifts.map(i=>G[i]).filter(Boolean);
  $('#seasonBox').innerHTML=`<div class="season"><img class="sban" src="${S.banner}" alt="西西弗之镜" onerror="this.remove()"><div class="sinfo">
  <h2>第${S.no}赛季 · ${esc(S.name)} <span class="tag">2026-10-15 开放</span></h2>
- <ul><li>新增 <b>${np.length}</b> 个卡包 ${NEW}：${np.map(p=>`<span class="m" onclick="showPack(${p.id})">${esc(p.name)}</span>`).join('、')}（1 个普通/困难，3 个困难限定）</li>
- <li>新增 <b>${ng.length}</b> 件饰品 ${NEW}：${ng.map(g=>`<span class="m" data-gid="${g.id}" onclick="showGift('${g.id}')"><span class="exg"><img src="${g.img}" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>${esc(g.name)}</span>`).join('、')}；另有 ${cg.length} 件调整：${cg.map(g=>`<span class="m" data-gid="${g.id}" onclick="showGift('${g.id}')"><span class="exg"><img src="${g.img}" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>${esc(g.name)}</span>`).join('、')}</li>
- <li>敌人等级提升至 Lv65；困难模式可能出现「超级商店」（商品+3、可最多 5 件合成等），Boss 奖励饰品 4 选 2</li>
- <li>镜像投影/成就、极限模式隐藏 Boss 官方称之后实装</li></ul>
- <p class="hint">数据：灰机维基 ${esc(S.revs.themes)}、${esc(S.revs.gifts)}、${esc(S.revs.enemy)}；${esc(S.revs.giftchoose)}。机制说明参考 <a target="_blank" href="${S.notice}">官方公告</a> 与 <a target="_blank" href="${S.wikigg}">wiki.gg</a>。最后更新：2026-10-19（北京时间）</p></div></div>`}
+ <ul><li>本赛季累计新增 <b>${np.length}</b> 个卡包 ${NEW}：${np.map(p=>`<span class="m" onclick="showPack(${p.id})">${esc(p.name)}</span>`).join('、')}（含瓦尔普吉斯、切磋琢春复刻、6号线三段、2号线终点站、刁蛮的顾客）</li>
+ <li>本赛季累计新增 <b>${ng.length}</b> 件饰品 ${NEW}（含新合成「狂风呼啸的山丘」、诅咒/祝福饰品及 5 件 11-15F 通关奖励）；其中近期新增 ${(S.recentGifts||[]).length} 件：${(S.recentGifts||[]).map(i=>G[i]).filter(Boolean).slice(0,12).map(g=>`<span class="m" data-gid="${g.id}" onclick="showGift('${g.id}')"><span class="exg"><img src="${g.img}" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>${esc(g.name)}</span>`).join('、')} 等</li>
+ <li>敌人等级提升至 Lv65；困难模式可出现「超级商店」（商品+3、最多 5 件合成），Boss 奖励饰品 4 选 2</li>
+ <li>镜像投影/成就已扩展至 100 级；11-15F 极限模式新增 5 个主题卡包及对应通关固定奖励，隐藏节点维持 4 名蜘蛛巢隐藏 Boss</li></ul>
+ <p class="hint">数据：灰机维基 ${esc(S.revs.themes)}、${esc(S.revs.gifts)}、${esc(S.revs.events)}。机制与新增项交叉核对 <a target="_blank" href="${S.notice}">官方公告</a> 与 <a target="_blank" href="${S.wikigg}">wiki.gg（Mirror of Sisyphe）</a>。最后更新：2026-12-21（北京时间）</p></div></div>`}
 seasonBox();
 const HJ='https://limbuscompany.huijiwiki.com/wiki/',WG='https://limbuscompany.wiki.gg/wiki/';
-const HB_SRC={hj:[HJ+'%E5%90%8D%E4%B8%8E%E8%9B%9B%E4%B9%8B%E9%95%9C','灰机·名与蛛之镜「隐藏节点」rev 133560'],wgmd:[WG+'Mirror_Dungeon','wiki.gg·Mirror Dungeon rev 198583'],gf:['https://gamesfuze.com/guides/limbus-company-how-to-find-every-secret-boss/','GamesFuze 隐藏Boss指南'],
+const HB_SRC={hj:[HJ+'%E5%90%8D%E4%B8%8E%E8%9B%9B%E4%B9%8B%E9%95%9C','灰机·名与蛛之镜「隐藏节点」rev 133560'],wgmd:[WG+'Mirror_Dungeon','wiki.gg·Mirror Dungeon rev 202689'],gf:['https://gamesfuze.com/guides/limbus-company-how-to-find-every-secret-boss/','GamesFuze 隐藏Boss指南'],
  op1:['https://www.ourplay.net/planet/thread/666987','OurPlay·15牢隐藏情况'],op2:['https://www.ourplay.net/planet/thread/667012','OurPlay·环宝打瓦伦希娜'],
  rd1:['https://www.reddit.com/r/limbuscompany/comments/1sjxqjw/my_guide_to_beating_valencina_secret_boss_mde/','Reddit·Valencina 攻略'],rd2:['https://www.reddit.com/r/limbus_company/comments/1tx09qx/tips_on_how_to_beat_mde_valencina_beat_it_with/','Reddit·Valencina tips'],
  rd3:['https://www.reddit.com/r/limbuscompany/comments/1vo0l9x/hardest_hidden_boss_on_each_floor_starting_on/','Reddit·各层最难隐藏Boss'],rd4:['https://www.reddit.com/r/limbuscompany/comments/1sgsl5z/new_mde_hidden_boss_experience_be_like/','Reddit·新隐藏Boss体验'],
@@ -255,7 +255,7 @@ function renderEvents(){const q=$('#eq').value.trim(),qn=SN(q),pk=$('#ePack').va
   +(ge.length?`<div class="sec-h" id="sec-generic">🌐 通用事件（${ge.length}）</div><p class="hint">不属于任何卡包专属池的事件，按维基「镜像迷宫」各赛季分节归类（表示该事件引入的赛季）。</p>`+Object.keys(byGrp).map(g=>`<div class="floor"><h3>通用 · ${esc(g)} <small>${byGrp[g].length} 个</small></h3><div class="evl">${byGrp[g].map(card).join('')}</div></div>`).join(''):'')
   ||'<p class="hint">没有匹配的事件。</p>');
  const full=EV.filter(e=>e.hasDetail).length;
- $('#eInfo').innerHTML=`共 ${EV.length} 个事件：主题包专属 ${EV.filter(e=>e.kind==='exclusive').length}、通用 ${EV.filter(e=>e.kind==='generic').length}；已录入选项/奖励 ${full}，未录入 ${EV.length-full}。当前显示 ${ex.length+ge.length}。来源：<a target="_blank" href="${EVURL}%E6%8E%A2%E7%B4%A2%E4%BA%8B%E4%BB%B6">探索事件</a>（rev 149995）+ 主题包数据 specialEventPool（rev 149992）。`}
+ $('#eInfo').innerHTML=`共 ${EV.length} 个事件：主题包专属 ${EV.filter(e=>e.kind==='exclusive').length}、通用 ${EV.filter(e=>e.kind==='generic').length}；已录入选项/奖励 ${full}，未录入 ${EV.length-full}。当前显示 ${ex.length+ge.length}。来源：<a target="_blank" href="${EVURL}%E6%8E%A2%E7%B4%A2%E4%BA%8B%E4%BB%B6">探索事件</a>（2026-12-12）+ 主题包数据 specialEventPool（2026-12 同步）。`}
 ['input','change'].forEach(t=>{$('#eq').addEventListener(t,renderEvents);});$('#ePack').onchange=renderEvents;$('#eKind').onchange=renderEvents;renderEvents();
 
 // ===== page zoom =====
