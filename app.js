@@ -56,58 +56,44 @@ function seasonBox(){const S=D.seasonInfo;if(!S)return;const np=S.newPacks.map(i
  <ul><li>本赛季累计新增 <b>${np.length}</b> 个卡包 ${NEW}：${np.map(p=>`<span class="m" onclick="showPack(${p.id})">${esc(p.name)}</span>`).join('、')}（含瓦尔普吉斯、切磋琢春复刻、6号线三段、2号线终点站、刁蛮的顾客）</li>
  <li>本赛季累计新增 <b>${ng.length}</b> 件饰品 ${NEW}（含新合成「狂风呼啸的山丘」、诅咒/祝福饰品及 5 件 11-15F 通关奖励）；其中近期新增 ${(S.recentGifts||[]).length} 件：${(S.recentGifts||[]).map(i=>G[i]).filter(Boolean).slice(0,12).map(g=>`<span class="m" data-gid="${g.id}" onclick="showGift('${g.id}')"><span class="exg"><img src="${g.img}" onerror="this.parentNode.remove()">${kwIcon(g.keyword,'sm')}</span>${esc(g.name)}</span>`).join('、')} 等</li>
  <li>敌人等级提升至 Lv65；困难模式可出现「超级商店」（商品+3、最多 5 件合成），Boss 奖励饰品 4 选 2</li>
- <li>镜像投影/成就已扩展至 100 级；11-15F 极限模式新增 5 个主题卡包及对应通关固定奖励，隐藏节点维持 4 名蜘蛛巢隐藏 Boss</li></ul>
- <p class="hint">数据：灰机维基 ${esc(S.revs.themes)}、${esc(S.revs.gifts)}、${esc(S.revs.events)}。机制与新增项交叉核对 <a target="_blank" href="${S.notice}">官方公告</a> 与 <a target="_blank" href="${S.wikigg}">wiki.gg（Mirror of Sisyphe）</a>。最后更新：2026-12-21（北京时间）</p></div></div>`}
+ <li>镜像投影/成就已扩展至 100 级；11-15F 极限模式新增 5 个主题卡包及对应通关固定奖励，蜘蛛巢隐藏 Boss 已改为 11-15F 极限模式主题卡包「蜘蛛巢：拇指 / 食指 / 中指 / 环指」，隐藏节点改为管制员、3F 楼层经理、看守/牧师、赤红之神【成熟】</li></ul>
+ <p class="hint">数据：灰机维基 ${esc(S.revs.themes)}、${esc(S.revs.gifts)}、${esc(S.revs.events)}。机制与新增项交叉核对 <a target="_blank" href="${S.notice}">官方公告</a> 与 <a target="_blank" href="${S.wikigg}">wiki.gg（Mirror of Sisyphe）</a>。最后更新：2026-12-29（北京时间）</p></div></div>`}
 seasonBox();
 const HJ='https://limbuscompany.huijiwiki.com/wiki/',WG='https://limbuscompany.wiki.gg/wiki/';
-const HB_SRC={hj:[HJ+'%E5%90%8D%E4%B8%8E%E8%9B%9B%E4%B9%8B%E9%95%9C','灰机·名与蛛之镜「隐藏节点」rev 133560'],wgmd:[WG+'Mirror_Dungeon','wiki.gg·Mirror Dungeon rev 202689'],gf:['https://gamesfuze.com/guides/limbus-company-how-to-find-every-secret-boss/','GamesFuze 隐藏Boss指南'],
- op1:['https://www.ourplay.net/planet/thread/666987','OurPlay·15牢隐藏情况'],op2:['https://www.ourplay.net/planet/thread/667012','OurPlay·环宝打瓦伦希娜'],
- rd1:['https://www.reddit.com/r/limbuscompany/comments/1sjxqjw/my_guide_to_beating_valencina_secret_boss_mde/','Reddit·Valencina 攻略'],rd2:['https://www.reddit.com/r/limbus_company/comments/1tx09qx/tips_on_how_to_beat_mde_valencina_beat_it_with/','Reddit·Valencina tips'],
- rd3:['https://www.reddit.com/r/limbuscompany/comments/1vo0l9x/hardest_hidden_boss_on_each_floor_starting_on/','Reddit·各层最难隐藏Boss'],rd4:['https://www.reddit.com/r/limbuscompany/comments/1sgsl5z/new_mde_hidden_boss_experience_be_like/','Reddit·新隐藏Boss体验'],
- wv:[WG+'Valencina/Enemy','wiki.gg·Valencina/Enemy (MD 1379) rev 192356'],wl:[WG+'Lucio/Enemy','wiki.gg·Lucio/Enemy (MD 1418) rev 192352'],wr:[WG+'Rien/Enemy','wiki.gg·Rien/Enemy (MD 1380) rev 192398'],
- wm:[WG+'Matthias/Enemy','wiki.gg·Matthias/Enemy (MD 1382) rev 192355'],wk:[WG+'Kira/Enemy','wiki.gg·Kira/Enemy (MD 1388) rev 169517'],wc:[WG+'Callisto/Enemy','wiki.gg·Callisto/Enemy (MD 1383) rev 192354'],wa:[WG+'Albina/Enemy','wiki.gg·Albina/Enemy (MD 1417) rev 175660']};
+const HB_SRC={hjs:[HJ+'%E8%A5%BF%E8%A5%BF%E5%BC%97%E4%B9%8B%E9%95%9C','灰机·西西弗之镜「隐藏节点」（rev 158212，2026-12-24）'],
+ wgs:[WG+'Mirror_of_Sisyphe','wiki.gg·Mirror of Sisyphe「EXTREME Bosses」（rev 208684，2026-12-24）'],
+ hjg:[HJ+'E.G.O%E9%A5%B0%E5%93%81','灰机·E.G.O饰品「最近新增饰品及改动」']};
+// 西西弗之镜隐藏节点（2026-12 更新后）：键名取自饰品 special 标签「隐藏节点-…」
 const HB_INFO={
- '蜘蛛巢的拇指':{who:'拇指父辈·瓦伦希娜',ally:'拇指子辈·卢西奥',img:'assets/hidden/valencina.webp',cue:{icon:'assets/hidden/envy.webp',txt:'节点下方显示【嫉妒】弱点图标',st:'ok'},cueSrc:['hj','wgmd','gf','op1'],
-  cueNote:'数据佐证：同场的卢西奥嫉妒耐性 ×2.0（致命），瓦伦希娜本体罪孽耐性全为 ×1.0——图标很可能来自卢西奥（推断）。',
-  stats:['瓦伦希娜 Lv77 · HP 451 · 速度 2~5 · 混乱阈值 50%','耐性：斩击 ×1.2（弱）/ 突刺 ×1.0 / 打击 ×0.5（抵抗）；七罪全 ×1.0','卢西奥 Lv60 · HP 359 · 物理全 ×1.0；嫉妒 ×2.0，暴怒/傲慢 ×0.5，其余 ×0.75'],statSrc:['wv','wl'],
-  dmg:'斩击 + 突刺；罪孽：傲慢、怠惰、色欲、暴怒（处置）；闪避技「预知」为忧郁。攻击附带烧伤 + 震颤，触发震颤爆发。',
-  mech:['卢西奥在场时瓦伦希娜受到的最终伤害 -50%','开场 30 层「预知之眼」，拼点越多越强，高点数闪避（预知）闪避成功后反击','卢西奥被击败（或瓦伦希娜 50% 血时卢西奥被强制撤退）→ 激活「狩猎时间」：标记随机罪人并使用红色不可摧毁硬币「处置」（目标 ≤50% 体力时伤害 +100%），每 4 回合一次','对护盾伤害大幅提高；受烧伤/流血/破裂/沉沦伤害 -30%'],mechSrc:['wv'],
-  tips:['社区：不要过早击杀卢西奥，用弱人格拖住他，主力集中拼瓦伦希娜','社区：压低她的理智（如 Morositas 类 E.G.O）能削弱闪避；卢西奥援护防御时攻击可绕开闪避','社区：「处置」的目标用大点数 E.G.O / 狂暴（IRA）硬拼；持续伤害（烧伤、震颤等）不受闪避影响','社区：中指队、蜘蛛巢良秀（秀姐队）打她较轻松；15F 普遍被认为最难'],tipSrc:['rd1','rd2','rd3','op1','op2'],
-  conflict:'有玩家建议「第 3 回合前先秒掉卢西奥，否则二人一起成长」（Reddit rd3），与「不要过早击杀卢西奥」的主流建议相反。'},
- '蜘蛛巢的食指':{who:'食指父辈·里恩',ally:'无（单独出场）',img:'assets/hidden/rien.webp',cue:{icon:'',txt:'节点下方【无弱点图标】——与环指无法区分',st:'part'},cueSrc:['hj','wgmd','gf','op1'],
-  cueNote:'进入后只有里恩一人（无子辈）即可确认是食指；但 wiki.gg 称进入隐藏节点后不可放弃战斗。数据显示里恩斩击/暴怒/色欲 ×1.2，但两家维基与玩家均称节点不显示图标，原因未知。',
-  stats:['里恩 Lv85 · HP 635 · 速度 1~2 · 混乱阈值 60%','耐性：斩击 ×1.2 / 突刺 ×0.9 / 打击 ×0.9；暴怒 ×1.2、色欲 ×1.2，其余 ×1.0'],statSrc:['wr'],
-  dmg:'斩击/突刺/打击三种都有；罪孽：暴食、傲慢、忧郁；大招「Furioso-复刻」为暴怒·斩击。',
-  mech:['每回合给随机罪人施加「指令的目标」并优先攻击；目标残 1 血可转移攻击','按「指令恩典」或 95%/85%/75% 体力逐级「解放」，提升强度','受非拼点攻击伤害 -50%；受烧伤/流血/震颤/破裂/沉沦伤害 -50%','积满 9 层后打断轮换使用 Furioso-复刻（高伤）'],mechSrc:['wr'],
-  tips:['社区：尽量在第 3 回合前把他打进混乱，否则大招伤害极高','社区：持续伤害与单方面攻击收益低，应以拼点取胜；没有常驻回血时风险很大','社区：11F 遇到时被部分玩家认为最难，后期相对温和'],tipSrc:['op1','rd3','rd4'],conflict:''},
- '蜘蛛巢的中指':{who:'中指父辈·马蒂亚斯',ally:'中指子辈·绮罗',img:'assets/hidden/matthias.webp',cue:{icon:'assets/hidden/pierce.webp',txt:'节点下方显示【突刺】弱点图标',st:'ok'},cueSrc:['hj','wgmd','gf','op1'],
-  cueNote:'已证实：「突刺 = 中指」。数据佐证：马蒂亚斯突刺 ×1.2，绮罗突刺 ×1.25。',
-  stats:['马蒂亚斯 Lv85 · HP 500 · 速度 3~4 · 混乱阈值 35%','耐性：斩击 ×1.0 / 突刺 ×1.2（弱）/ 打击 ×0.8；七罪全 ×1.0','绮罗 Lv65 · HP 400 · 突刺 ×1.25'],statSrc:['wm','wk'],
-  dmg:'前期几乎全为打击（暴怒、嫉妒、傲慢）；莱瓦汀解封后加入斩击/突刺。绮罗为打击 + 斩击。',
-  mech:['「封印之剑」共 4 阶段，约 80% / 50% 体力时逐级解封，技能全面变强','每被 2 个技能命中 +1「仇怨」，满层释放强力攻击；有反击技「犯规！！」','开场对全体罪人施加「复仇账簿」；受烧伤/流血/震颤/破裂伤害 -30%，混乱阈值抬升 -50%','「荒谬的毅力」按已损失体力减伤'],mechSrc:['wm'],
-  tips:['社区：本质是输出竞速，在他完全解封前击杀','社区：他的红色不可摧毁硬币——拼点赢后再攻击不会被反击；准备弱人格吃反击，带满 12 人','社区：避免选择降低防御等级相关的苦难；中指队打他最轻松'],tipSrc:['rd3','rd4','op1'],conflict:''},
- '蜘蛛巢的环指':{who:'环指父辈·卡利斯托',ally:'环指子辈·阿尔比娜',img:'assets/hidden/callisto.webp',cue:{icon:'',txt:'节点下方【无弱点图标】——与食指无法区分',st:'part'},cueSrc:['hj','wgmd','gf','op1'],
-  cueNote:'进入后有阿尔比娜同场即可确认是环指。数据显示卡利斯托与阿尔比娜都是打击/怠惰/暴食 ×1.2，但维基与玩家均称节点不显示图标，原因未知。',
-  stats:['卡利斯托 Lv83 · HP 626 · 速度 1~3 · 混乱阈值 70%','耐性：斩击 ×0.8 / 突刺 ×1.0 / 打击 ×1.2；怠惰、暴食 ×1.2，色欲、忧郁 ×0.8','阿尔比娜 Lv65 · HP 417 · 耐性同上'],statSrc:['wc','wa'],
-  dmg:'主要为斩击（暴食、色欲、傲慢、暴怒），装置艺术为突刺·色欲；闪避技「策展」为怠惰。',
-  mech:['技能命中积累「人体素材（骨/血）」，凑满后获得「作品-胫骨」，下回合释放大招「胫骨的旋律」','回合结束对速度最快的罪人施加「素材剥落伤口」','受流血伤害 -50%，受烧伤/震颤/破裂/沉沦伤害 -30%；混乱后回合开始立即恢复'],mechSrc:['wc'],
-  tips:['社区：四个中普遍被认为最温和，但大招仍危险','社区：群攻 E.G.O 有效；低层遇到可优先打'],tipSrc:['rd4','rd3','op1'],conflict:''}};
+ '管制员':{label:'管制员',who:'管制员',ally:'wiki.gg 列出 1 名同行单位（中文名未录入）',img:'',
+  cue:{icons:['assets/hidden/blunt.webp','assets/hidden/envy.webp'],txt:'节点显示【打击】+【嫉妒】图标',st:'ok'},cueSrc:['hjs','wgs'],
+  cueNote:'灰机：战斗节点若显示打击与罪孽-嫉妒，则为管制员。wiki.gg 弱点栏同样为 Blunt + Envy。'},
+ '3F楼层经理':{label:'3F 楼层经理',who:'3F 楼层经理',ally:'wiki.gg 标注无同行单位',img:'',
+  cue:{icons:['assets/hidden/lust.webp','assets/hidden/wrath.webp'],txt:'节点显示【色欲】+【暴怒】图标',st:'ok'},cueSrc:['hjs','wgs'],
+  cueNote:'灰机：战斗节点若显示罪孽-色欲与罪孽-暴怒，则为 3F 楼层经理。wiki.gg 弱点栏同样为 Lust + Wrath。'},
+ '牧师':{label:'看守/牧师',who:'看守/牧师',ally:'wiki.gg 列出看守、牧师及 1 名同行单位（同行单位中文名未录入）',img:'',
+  cue:{icons:[],txt:'节点【无罪孽或攻击类型标识】',st:'ok'},cueSrc:['hjs','wgs'],
+  cueNote:'灰机：若无罪孽或攻击类型标识，则为看守/牧师。wiki.gg 弱点栏为空。饰品标签写作「隐藏节点-牧师」。'},
+ '赤红之神[成熟]':{label:'赤红之神【成熟】',who:'赤红之神【成熟】',ally:'wiki.gg 列出 2 名同行单位（中文名未录入）',img:'',
+  cue:{icons:['assets/hidden/lust.webp','assets/hidden/gluttony.webp'],txt:'节点显示【色欲】+【暴食】图标',st:'ok'},cueSrc:['hjs','wgs'],
+  cueNote:'灰机：战斗节点若显示罪孽-色欲与罪孽-暴食，则为赤红之神【成熟】。wiki.gg 弱点栏同样为 Lust + Gluttony。'}};
+const HB_ORDER=['管制员','3F楼层经理','牧师','赤红之神[成熟]'];
 const srcLinks=ks=>ks.map(k=>HB_SRC[k]?`<a target="_blank" href="${HB_SRC[k][0]}">${esc(HB_SRC[k][1])}</a>`:'').join(' · ');
+const cueIcons=c=>(c.icons&&c.icons.length)?c.icons.map(s=>`<img src="${s}" alt="">`).join(''):'<span class="noicon">—</span>';
 function hbCard(h){const I=HB_INFO[h.boss]||{};const on=sel.size?(sel.has(h.g.keyword||'未录入')?'hit':'dim'):'';const c=I.cue||{};
- return `<div class="hbc ${on}"><div class="hbtop">${I.img?`<img class="hbp" src="${I.img}" alt="" onerror="this.remove()">`:''}<div class="hbm"><div class="hbn">${esc(h.boss)} · ${esc(I.who||'')}</div><div class="hint">同行：${esc(I.ally||'未录入')}</div>
- <div class="hbcue ${c.st||''}">${c.icon?`<img src="${c.icon}" alt="">`:'<span class="noicon">—</span>'}<div><b>识别：</b>${esc(c.txt||'未录入')} <span class="tag ${c.st==='ok'?'r':'h'}">${c.st==='ok'?'多源确认':'无法事先区分'}</span><div class="hint">${esc(I.cueNote||'')}</div><div class="hsrc">来源：${srcLinks(I.cueSrc||[])}</div></div></div>
+ return `<div class="hbc ${on}"><div class="hbtop">${I.img?`<img class="hbp" src="${I.img}" alt="" onerror="this.remove()">`:''}<div class="hbm"><div class="hbn">${esc(I.label||h.boss)} · ${esc(I.who||'')}</div><div class="hint">同行：${esc(I.ally||'未录入')}</div>
+ <div class="hbcue ${c.st||''}">${cueIcons(c)}<div><b>识别：</b>${esc(c.txt||'未录入')} <span class="tag ${c.st==='ok'?'r':'h'}">${c.st==='ok'?'灰机与 wiki.gg 一致':'未录入'}</span><div class="hint">${esc(I.cueNote||'')}</div><div class="hsrc">来源：${srcLinks(I.cueSrc||[])}</div></div></div>
  <div class="hbrw" data-gid="${h.g.id}" onclick="showGift('${h.g.id}')">${gIcon(h.g)}<div><div class="t">🎁 ${esc(h.g.name)}${tierTxt(h.g.tier)}</div>${kwTag(h.g.keyword)}${h.g.cost?`<span class="tag">商店价 ${h.g.cost}</span>`:''}</div></div></div></div>
  <details class="hbd"><summary>数据 · 机制 · 打法</summary>
- <h5>📊 数据（名与蛛之镜 MD 版）</h5><ul>${(I.stats||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="hsrc">来源：${srcLinks(I.statSrc||[])}</div>
- <h5>⚔ 伤害类型 / 罪孽</h5><p>${esc(I.dmg||'未录入')}</p>
- <h5>⚙ 关键机制 <small class="hint">（据 wiki.gg 英文资料意译，术语可能与国服译名不同）</small></h5><ul>${(I.mech||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="hsrc">来源：${srcLinks(I.mechSrc||[])}</div>
- <h5>🛡 打法建议 <span class="tag h">社区经验·未验证</span></h5><ul>${(I.tips||[]).map(s=>`<li>${esc(s.replace(/^社区：/,''))}</li>`).join('')}</ul>${I.conflict?`<p class="hint warn">⚠ 说法冲突：${esc(I.conflict)}</p>`:''}<div class="hsrc">来源：${srcLinks(I.tipSrc||[])}</div></details></div>`}
-function hiddenBlock(){return `<div class="floor hidden-boss"><h3>🎭 隐藏 Boss · ${HIDDEN.length} 个 <span class="tag h">上赛季数据</span> <span class="tag">筛选不隐藏</span></h3>
- <p class="hint warn" style="margin:8px 12px 0">⚠ 以下为名与蛛之镜（上赛季）的隐藏 Boss。官方公告：西西弗之镜极限模式的隐藏 Boss 将在之后的更新中实装，届时上赛季隐藏 Boss 饰品的部分效果会调整（<a target="_blank" href="${D.seasonInfo.notice}">公告</a>）。wiki.gg 西西弗之镜页面目前也未列出隐藏 Boss。</p>
- <div class="hbquick"><b>进入前识别速查：</b><span><img src="assets/hidden/envy.webp" alt="">嫉妒 → 拇指·瓦伦希娜</span><span><img src="assets/hidden/pierce.webp" alt="">突刺 → 中指·马蒂亚斯</span><span><i class="noicon">—</i>无图标 → 食指·里恩 或 环指·卡利斯托（进入后：单人=里恩，带阿尔比娜=卡利斯托）</span>
- <div class="hint">图标指节点下方的弱点提示。来源：${srcLinks(['hj','wgmd','gf'])}</div></div>
- <p class="hint" style="margin:8px 12px 0">11-15F 除楼层 Boss 与商店外的节点各有 10% 概率变为隐藏节点，每层最多 1 次（灰机）。击败后获得固定 IV 级饰品，并获得 1000 经费、全体罪人回满（wiki.gg）。<span class="warn">说法冲突：灰机称可以选择撤退战斗来避免交战，wiki.gg 称进入后不可放弃战斗——未核实。</span></p>
- <div class="hbgrid">${HIDDEN.map(hbCard).join('')}</div></div>`}
+ <p class="hint">数值、机制与打法：上游维基尚未录入，暂不收录。</p></details></div>`}
+function hiddenBlock(){const hs=[...HIDDEN].sort((a,b)=>((HB_ORDER.indexOf(a.boss)+1)||99)-((HB_ORDER.indexOf(b.boss)+1)||99));
+ const sp=(D.seasonInfo.v14&&D.seasonInfo.v14.extremeSpiderPacks||[]).map(i=>P[i]).filter(Boolean);
+ return `<div class="floor hidden-boss"><h3>🎭 隐藏 Boss · ${hs.length} 个 <span class="tag h">西西弗之镜</span> <span class="tag">筛选不隐藏</span></h3>
+ <p class="hint" style="margin:8px 12px 0">西西弗之镜的隐藏节点已由上赛季（名与蛛之镜）的蜘蛛巢 Boss 换成：管制员、3F 楼层经理、看守/牧师、赤红之神【成熟】。${sp.length?`原蜘蛛巢隐藏 Boss 现作为 11-15F 极限模式主题卡包出现：${sp.map(p=>`<span class="m" onclick="showPack(${p.id})">${esc(p.name)}</span>`).join('、')}，其饰品改为对应的极限模式节点通关奖励。`:''}</p>
+ <div class="hbquick"><b>进入前识别速查：</b><span><img src="assets/hidden/blunt.webp" alt=""><img src="assets/hidden/envy.webp" alt="">打击 + 嫉妒 → 管制员</span><span><img src="assets/hidden/lust.webp" alt=""><img src="assets/hidden/wrath.webp" alt="">色欲 + 暴怒 → 3F 楼层经理</span><span><img src="assets/hidden/lust.webp" alt=""><img src="assets/hidden/gluttony.webp" alt="">色欲 + 暴食 → 赤红之神【成熟】</span><span><i class="noicon">—</i>无标识 → 看守/牧师</span>
+ <div class="hint">图标指战斗节点显示的攻击类型 / 罪孽标识。来源：${srcLinks(['hjs','wgs'])}</div></div>
+ <p class="hint" style="margin:8px 12px 0">通过 11 层后，除楼层头目与商店外，每个节点都有 10% 的概率触发隐藏节点，每个楼层只会触发 1 次（灰机）。击败隐藏头目可获得固定 IV 级饰品（灰机），并获得 1000 经费、全体罪人回满（wiki.gg）。<span class="warn">说法冲突：灰机称可以选择撤退战斗来避免与隐藏节点头目交战，wiki.gg 称进入其节点后不可放弃战斗——未核实。</span></p>
+ <div class="hbgrid">${hs.map(hbCard).join('')}</div></div>`}
 renderChips();
 setMode(mode);
 // pack view
@@ -153,7 +139,7 @@ function openM(h){hideTip();$('#mbody').innerHTML=h;$('#modal').classList.add('o
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};document.onkeydown=e=>{if(e.key==='Escape')closeM()};
 function showGift(id){const g=G[id];const rs=D.recipes.filter(r=>r.output===id||r.inputs.includes(id));
  const ps=D.packs.filter(p=>p.exclusive.includes(id));
- openM(`<div class="mh">${gIcon(g)}<div><h2 style="margin:0">${esc(g.name)}${tierTxt(g.tier)}${newB(g)}${chgB(g)}</h2>${g.changed?`<div class="hint">本赛季调整：${esc(g.changed.join("；"))}（来源 Data:Egogift.json rev 150443）</div>`:""}
+ openM(`<div class="mh">${gIcon(g)}<div><h2 style="margin:0">${esc(g.name)}${tierTxt(g.tier)}${newB(g)}${chgB(g)}</h2>${g.changed?`<div class="hint">本赛季调整：${esc(g.changed.join("；"))}（来源 Data:Egogift.json）</div>`:""}
  <div><span class="tag kw">体系：${kwIcon(g.keyword)}${esc(g.keyword)}</span>${g.sin?`<span class="tag">罪孽：${esc(g.sin)}</span>`:''}${g.cost?`<span class="tag">商店价 ${g.cost}</span>`:''}${g.hardOnly?'<span class="tag h">困难限定</span>':''}</div>
  ${g.aliases?`<div class="hint">维基旧名：${g.aliases.map(esc).join('、')}</div>`:''}<div class="hint">出现地点：${esc(g.where||'未录入')}${g.event?' · '+esc(g.event):''}${g.special?' · 获得方式：'+esc(srcLabel(g)):''}</div></div></div>
  <div class="eff"><b>效果</b>\n${esc(g.desc||'未录入')}</div>${g.desc1?`<div class="eff"><b>强化+</b>\n${esc(g.desc1)}</div>`:''}${g.desc2?`<div class="eff"><b>强化++</b>\n${esc(g.desc2)}</div>`:''}
@@ -167,7 +153,7 @@ function showPack(id){const p=P[id];const ex=p.exclusive.map(i=>G[i]).filter(Boo
  <h2 style="margin:0">${esc(p.name)}${newB(p)}</h2>${p.isNew?'<div class="hint">西西弗之镜新增卡包（第十章相关）</div>':''}<div>${p.difficulty==='DIFFICULT'?'<span class="tag h">困难卡包</span>':'<span class="tag">普通卡包</span>'}<span class="tag r">${esc(p.type)}</span>${p.floors.length&&!p.floors.some(f=>f.modeIdx===0)?'<span class="tag h">仅困难模式</span>':''}${p.unrecordable?'<span class="tag">不计入图鉴</span>':''}</div>
  <h4>出现楼层</h4><div>${p.floors.map(f=>`<span class="tag">${fTag(f)}</span>`).join('')||'未录入'}</div>
  <h4>头目</h4><div>${p.bosses.map(b=>`<span class="tag">${esc(b.name)}</span>`).join('')||'未录入'}</div></div></div>
- ${REWARD[id]?`<h4>🏆 通关固定奖励 <small>（沿用上赛季数据，新赛季待确认）</small></h4><div class="ggrid"><div class="gc rwc" onclick="showGift('${REWARD[id].id}')" data-gid="${REWARD[id].id}">${gIcon(REWARD[id])}<div><div class="t">${esc(REWARD[id].name)}${tierTxt(REWARD[id].tier)}</div>${kwTag(REWARD[id].keyword)}<span class="tag h">击败关底 Boss 后自动获得</span><div class="d">${esc(REWARD[id].desc)}</div></div></div></div>`:''}
+ ${REWARD[id]?`<h4>🏆 通关固定奖励 <small>（据灰机饰品「获得方式：极限模式节点」）</small></h4><div class="ggrid"><div class="gc rwc" onclick="showGift('${REWARD[id].id}')" data-gid="${REWARD[id].id}">${gIcon(REWARD[id])}<div><div class="t">${esc(REWARD[id].name)}${tierTxt(REWARD[id].tier)}</div>${kwTag(REWARD[id].keyword)}<span class="tag h">击败关底 Boss 后自动获得</span><div class="d">${esc(REWARD[id].desc)}</div></div></div></div>`:''}
  <h4>⭐ 专属饰品（${ex.length}）</h4><div class="ggrid">${ex.map(g=>`<div class="gc" onclick="showGift('${g.id}')" data-gid="${g.id}">${gIcon(g)}<div><div class="t">${esc(g.name)}${tierTxt(g.tier)}</div>${kwTag(g.keyword)}<div class="d">${esc(g.desc)}</div></div></div>`).join('')||'<span class=hint>该卡包无专属饰品（仅通用饰品池）</span>'}</div>
  ${packEvents(id)}
  <p class="hint">通用饰品池 ${p.pool.length} 件 · 来源：<a target="_blank" href="${D.sources.themes}">Data:Mirrordungeon-theme-floor.json（oldid=133145）</a>、<a target="_blank" href="https://limbuscompany.huijiwiki.com/wiki/%E9%95%9C%E5%83%8F%E8%BF%B7%E5%AE%AB-%E6%95%8C%E6%96%B9%E6%95%B0%E6%8D%AE">镜像迷宫-敌方数据</a></p>`)}
